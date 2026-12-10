@@ -13,7 +13,8 @@ elle comprend un jeu d'exemple synthétique, accepte des CSV et exporte les rés
 - **Thèmes** : TF-IDF avec unigrammes/bigrammes, puis NMF
   (`scikit-learn`). Les thèmes sont des mots-clés exploratoires, sans étiquette
   métier garantie.
-- **Interface** : Streamlit, avec graphique Plotly.
+- **Interface locale** : Streamlit, avec graphique Plotly.
+- **Interface statique** : JavaScript, publiable sur GitHub Pages et exécutée dans le navigateur.
 - **Données de démonstration** : `data/sample_reviews.csv` contient des avis
   synthétiques rédigés pour ce projet, et non des données clients réelles.
 
@@ -22,7 +23,45 @@ téléchargement initial nécessite une connexion Internet ; aucune clé d'API
 d'inférence n'est nécessaire. Le modèle est destiné à des avis textuels
 multilingues, mais la qualité peut varier selon la langue et le contexte.
 
+## Version GitHub Pages
+
+Le dossier contient aussi une version statique, publiée par GitHub Actions sur
+GitHub Pages depuis `spoc_ai/`. Elle reprend l’analyse dans le navigateur :
+import CSV, prédictions de sentiment, thèmes exploratoires, tableau et export.
+Pour activer la publication, vérifier que GitHub Pages utilise **GitHub Actions**
+dans les paramètres du dépôt. Après un push sur `main`, le workflow
+`../.github/workflows/deploy-reviewlens.yml` publie le site à
+`https://kellybourbon2.github.io/SPOC_AI/`.
+
+La version Pages ne lance pas Python, Streamlit, PyTorch ou scikit-learn. Le
+modèle ONNX compatible avec Transformers.js est téléchargé depuis Hugging Face
+et l’inférence s’exécute dans le navigateur. Le téléchargement initial est
+important et nécessite une connexion Internet moderne. Les avis et CSV restent
+sur l’appareil ; seuls le code de la bibliothèque et les fichiers du modèle sont
+récupérés depuis leurs fournisseurs. Les thèmes de cette version sont des
+regroupements locaux de mots-clés et ne reproduisent pas exactement TF-IDF + NMF.
+
+Pour tester le site statique localement, ouvrir `index.html` via un serveur HTTP
+local plutôt qu’en `file://` (les modules JavaScript sont bloqués dans ce mode).
+Par exemple, avec Python installé :
+
+```powershell
+python -m http.server 8000
+```
+
+Puis ouvrir `http://localhost:8000` dans le navigateur. La version Streamlit
+ci-dessous reste disponible pour tester le modèle PyTorch et l’algorithme NMF
+d’origine.
+
 ## Installation et lancement sous Windows
+
+Depuis la racine du dépôt sous Linux ou macOS, installez les dépendances dans
+l’environnement Python actif puis démarrez Streamlit ainsi :
+
+```bash
+python -m pip install -r spoc_ai/requirements.txt
+python -m streamlit run spoc_ai/app.py
+```
 
 1. Décompresser le dossier du projet. Installer Python 3.12 depuis
    [python.org](https://www.python.org/downloads/) si nécessaire, en cochant

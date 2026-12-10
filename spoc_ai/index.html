@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Analysez le sentiment et les thèmes de vos avis clients directement dans votre navigateur."
+    />
+    <meta name="theme-color" content="#f5f7fb" />
+    <title>ReviewLens — Analyse d’avis</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="ReviewLens, accueil">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>ReviewLens</span>
+        </a>
+        <span class="privacy-badge">
+          <span class="privacy-dot" aria-hidden="true"></span>
+          Analyse dans votre navigateur
+        </span>
+      </header>
+
+      <main>
+        <section class="hero">
+          <p class="eyebrow">ÉCOUTE CLIENT</p>
+          <h1>Les avis racontent<br /><span>une histoire.</span></h1>
+          <p class="hero-copy">
+            Repérez les tendances de sentiment et les sujets récurrents dans vos
+            retours clients.
+          </p>
+        </section>
+
+        <section class="workspace" aria-labelledby="data-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">VOTRE ANALYSE</p>
+              <h2 id="data-title">Choisissez vos avis</h2>
+            </div>
+            <span class="limit-badge">Jusqu’à 1&nbsp;000 avis</span>
+          </div>
+
+          <div class="source-tabs" role="group" aria-label="Source des avis">
+            <button class="source-tab is-active" id="sample-tab" type="button">
+              Exemple intégré
+            </button>
+            <button class="source-tab" id="upload-tab" type="button">
+              Importer un CSV
+            </button>
+          </div>
+
+          <div id="sample-panel" class="source-panel">
+            <div class="sample-card">
+              <span class="sample-icon" aria-hidden="true">✦</span>
+              <div>
+                <strong>Un aperçu prêt à explorer</strong>
+                <p>Un jeu d’avis synthétiques en français et en anglais.</p>
+              </div>
+              <span class="sample-count" id="sample-count"></span>
+            </div>
+          </div>
+
+          <div id="upload-panel" class="source-panel" hidden>
+            <label class="upload-zone" for="csv-file">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <strong>Déposez un fichier CSV ou parcourez vos fichiers</strong>
+              <span>Une colonne <code>review</code> est obligatoire</span>
+            </label>
+            <input id="csv-file" type="file" accept=".csv,text/csv" hidden />
+            <p class="file-status" id="file-status" aria-live="polite">
+              Les fichiers sont lus localement et ne sont envoyés à aucun serveur.
+            </p>
+          </div>
+
+          <div class="action-row">
+            <p id="input-summary" class="input-summary" aria-live="polite"></p>
+            <button id="analyze-button" class="primary-button" type="button">
+              <span>Analyser les avis</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div id="notice" class="notice" role="status" aria-live="polite" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="notice-text"></span>
+          </div>
+          <div id="error-message" class="error-message" role="alert" hidden></div>
+        </section>
+
+        <section id="results-section" class="results-section" aria-labelledby="results-title" hidden>
+          <div class="results-heading">
+            <div>
+              <p class="eyebrow">VUE D’ENSEMBLE</p>
+              <h2 id="results-title">Résultats de l’analyse</h2>
+            </div>
+            <button id="download-button" class="secondary-button" type="button">
+              <span aria-hidden="true">↓</span>
+              Télécharger le CSV
+            </button>
+          </div>
+
+          <div class="metrics-grid" aria-label="Résumé des sentiments">
+            <article class="metric-card metric-total">
+              <span class="metric-label">Avis analysés</span>
+              <strong id="metric-total">0</strong>
+              <span class="metric-footnote">dans cet échantillon</span>
+            </article>
+            <article class="metric-card metric-positive">
+              <span class="metric-label">Positifs</span>
+              <strong id="metric-positive">0</strong>
+              <span class="metric-footnote">4–5 étoiles prédites</span>
+            </article>
+            <article class="metric-card metric-neutral">
+              <span class="metric-label">Neutres</span>
+              <strong id="metric-neutral">0</strong>
+              <span class="metric-footnote">3 étoiles prédites</span>
+            </article>
+            <article class="metric-card metric-negative">
+              <span class="metric-label">Négatifs</span>
+              <strong id="metric-negative">0</strong>
+              <span class="metric-footnote">1–2 étoiles prédites</span>
+            </article>
+          </div>
+
+          <div class="insights-grid">
+            <article class="panel sentiment-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Répartition du sentiment</h3>
+                  <p>Classification prédite par le modèle</p>
+                </div>
+              </div>
+              <div class="sentiment-chart">
+                <div id="sentiment-donut" class="donut-chart" role="img" aria-label="Répartition des sentiments">
+                  <div class="donut-center">
+                    <strong id="donut-total">0</strong>
+                    <span>avis</span>
+                  </div>
+                </div>
+                <ul id="sentiment-legend" class="chart-legend"></ul>
+              </div>
+            </article>
+            <article class="panel topics-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Thèmes récurrents</h3>
+                  <p>Mots-clés exploratoires associés aux avis</p>
+                </div>
+              </div>
+              <div id="topics-list" class="topics-list"></div>
+            </article>
+          </div>
+
+          <article class="panel table-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Avis classés</h3>
+                <p>Chaque prédiction est une aide à l’exploration, pas une certitude.</p>
+              </div>
+              <span id="table-count" class="table-count"></span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead id="results-head"></thead>
+                <tbody id="results-body"></tbody>
+              </table>
+            </div>
+          </article>
+          <p class="disclaimer">
+            Les avis restent sur cet appareil. Le modèle multilingue est téléchargé
+            depuis Hugging Face lors de la première analyse et peut prendre du temps
+            à charger. Les thèmes sont des regroupements exploratoires, pas des
+            catégories métier validées.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <span>ReviewLens</span>
+        <span>Conçu pour explorer, à vérifier avec un regard humain.</span>
+      </footer>
+    </div>
+  </body>
+</html>
