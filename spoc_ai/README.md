@@ -141,5 +141,4 @@ dans l'application.
 - Bibliothèques : Streamlit, pandas, scikit-learn, Plotly, Transformers et PyTorch
   (versions installées à consigner avec `pip freeze` lors du rendu final).
 - Données : jeu synthétique créé pour la démonstration (`data/sample_reviews.csv`).
-- Dans votre rapport, consignez les prompts réellement utilisés avec ChatGPT,
-  Copilot ou tout autre outil d'assistance. N'inventez pas de prompts après coup.
+- Assistant IA: Copilot et Claude Code
