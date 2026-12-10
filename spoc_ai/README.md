@@ -14,7 +14,8 @@ elle comprend un jeu d'exemple synthétique, accepte des CSV et exporte les rés
   (`scikit-learn`). Les thèmes sont des mots-clés exploratoires, sans étiquette
   métier garantie.
 - **Interface locale** : Streamlit, avec graphique Plotly.
-- **Interface statique** : JavaScript, publiable sur GitHub Pages et exécutée dans le navigateur.
+- **Interface statique** : JavaScript, publiable sur GitHub Pages et exécutée
+  dans le navigateur.
 - **Données de démonstration** : `data/sample_reviews.csv` contient des avis
   synthétiques rédigés pour ce projet, et non des données clients réelles.
 
@@ -35,17 +36,17 @@ dans les paramètres du dépôt. Après un push sur `main`, le workflow
 
 La version Pages ne lance pas Python, Streamlit, PyTorch ou scikit-learn. Le
 modèle ONNX compatible avec Transformers.js est téléchargé depuis Hugging Face
-et l’inférence s’exécute dans le navigateur. Le téléchargement initial est
-important et nécessite une connexion Internet moderne. Les avis et CSV restent
-sur l’appareil ; seuls le code de la bibliothèque et les fichiers du modèle sont
-récupérés depuis leurs fournisseurs. Les thèmes de cette version sont des
+et l’inférence s’exécute dans le navigateur. Les poids quantifiés font environ
+169 Mo et nécessitent une connexion Internet lors du premier chargement. Les avis
+et CSV restent sur l’appareil ; seuls le code de la bibliothèque et les fichiers
+du modèle sont récupérés depuis leurs fournisseurs. Les thèmes de cette version sont des
 regroupements locaux de mots-clés et ne reproduisent pas exactement TF-IDF + NMF.
 
 Pour tester le site statique localement, ouvrir `index.html` via un serveur HTTP
 local plutôt qu’en `file://` (les modules JavaScript sont bloqués dans ce mode).
-Par exemple, avec Python installé :
+Par exemple, dans un terminal ouvert depuis `spoc_ai/` :
 
-```powershell
+```bash
 python -m http.server 8000
 ```
 
@@ -142,16 +143,3 @@ dans l'application.
 - Données : jeu synthétique créé pour la démonstration (`data/sample_reviews.csv`).
 - Dans votre rapport, consignez les prompts réellement utilisés avec ChatGPT,
   Copilot ou tout autre outil d'assistance. N'inventez pas de prompts après coup.
-
-## Déroulé suggéré pour la vidéo (5 minutes maximum)
-
-1. **Besoin métier** (30 s) : des avis clients sont nombreux et difficiles à
-   traiter manuellement.
-2. **Démonstration** (2 min) : lancer l'exemple, observer les sentiments et les
-   thèmes, puis ouvrir le tableau des prédictions.
-3. **Cas d'usage** (45 s) : importer un CSV et télécharger les résultats pour
-   aider une équipe à prioriser les irritants.
-4. **Technique et reproductibilité** (1 min) : expliquer le modèle de sentiment,
-   TF-IDF + NMF, les données synthétiques, le lancement local et les limites.
-5. **Valeur et conclusion** (30 s) : accélérer le tri des retours, sans remplacer
-   l'examen humain.

@@ -11,13 +11,18 @@ exploratory themes. The output is intended to support, not replace, human review
 - [README.md](README.md): installation, operation and technical details.
 - [app.py](app.py) and [reviewlens.py](reviewlens.py): application and analysis code.
 - [requirements.txt](requirements.txt): Python dependencies.
-- [data/sample_reviews.csv](data/sample_reviews.csv): 30 synthetic demonstration reviews.
+- [data/sample_reviews.csv](data/sample_reviews.csv): 12 synthetic demonstration reviews.
+- [index.html](index.html), [app.js](app.js), and [styles.css](styles.css):
+  the static browser app for GitHub Pages.
 - [tests/test_reviewlens.py](tests/test_reviewlens.py): focused unit tests.
 
 ## Implementation and sources
 
-- User interface: [Streamlit](https://streamlit.io/), with
+- Local user interface: [Streamlit](https://streamlit.io/), with
   [Plotly](https://plotly.com/python/) charts.
+- Static user interface: JavaScript with
+  [Transformers.js](https://huggingface.co/docs/transformers.js), using the
+  ONNX conversion of the sentiment model for browser inference.
 - Sentiment: the pre-trained
   [nlptown/bert-base-multilingual-uncased-sentiment model](https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment)
   predicts one to five stars. The application maps 1-2 stars to negative,

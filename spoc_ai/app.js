@@ -60,6 +60,7 @@ function setSource(nextSource) {
   samplePanel.hidden = !isSample;
   uploadPanel.hidden = isSample;
   errorMessage.hidden = true;
+  resultsSection.hidden = true;
   updateInputSummary();
 }
 
@@ -274,6 +275,7 @@ function escapeHtml(value) {
 }
 
 function renderResults(rows, headers, predictions) {
+  inputHeaders = [...headers];
   const { topics, assignments } = makeTopics(rows.map((row) => row.review));
   latestResults = rows.map((row, index) => ({
     ...row,
@@ -375,7 +377,7 @@ function downloadCsv() {
   link.href = url;
   link.download = "reviewlens_results.csv";
   link.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 sampleTab.addEventListener("click", () => setSource("sample"));
