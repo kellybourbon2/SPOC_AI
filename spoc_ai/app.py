@@ -15,14 +15,14 @@ st.set_page_config(page_title="ReviewLens", page_icon="🔎", layout="wide")
 
 SAMPLE_PATH = Path(__file__).parent / "data" / "sample_reviews.csv"
 SENTIMENT_LABELS = {
-    "positive": "Positif",
-    "neutral": "Neutre",
-    "negative": "Négatif",
+    "positive": "Positive",
+    "neutral": "Neutral",
+    "negative": "Negative",
 }
 SENTIMENT_COLORS = {
-    "Positif": "#2e8b57",
-    "Neutre": "#e6a700",
-    "Négatif": "#d9534f",
+    "Positive": "#2e8b57",
+    "Neutral": "#e6a700",
+    "Negative": "#d9534f",
 }
 
 
@@ -40,30 +40,30 @@ def load_sentiment_model():
 
 st.title("🔎 ReviewLens")
 st.markdown(
-    "Transformez des avis clients en signaux exploitables : "
-    "**sentiment**, **thèmes récurrents** et **exemples à examiner**."
+    "Turn customer reviews into actionable signals: "
+    "**sentiment**, **recurring topics**, and **examples to review**."
 )
 st.caption(
-    "Les avis sont analysés localement. Le modèle multilingue est téléchargé "
-    "de Hugging Face lors de sa première utilisation."
+    "Reviews are analyzed locally. The multilingual model is downloaded from "
+    "Hugging Face the first time it is used."
 )
 
 with st.sidebar:
-    st.header("Données")
+    st.header("Data")
     data_source = st.radio(
-        "Choisir les avis à analyser",
-        ("Exemple intégré", "Importer un CSV"),
+        "Choose reviews to analyze",
+        ("Sample data", "Upload a CSV"),
     )
     uploaded_file = None
-    if data_source == "Importer un CSV":
-        uploaded_file = st.file_uploader("Fichier CSV", type=["csv"])
-        st.caption("Le fichier doit contenir une colonne `review`.")
+    if data_source == "Upload a CSV":
+        uploaded_file = st.file_uploader("CSV file", type=["csv"])
+        st.caption("The file must contain a `review` column.")
     st.divider()
-    st.caption("Maximum : 1 000 avis par analyse.")
-    st.caption("Les avis d’exemple sont synthétiques.")
+    st.caption("Maximum: 1,000 reviews per analysis.")
+    st.caption("Sample reviews are synthetic.")
 
 frame = None
-if data_source == "Exemple intégré":
+if data_source == "Sample data":
     frame = pd.read_csv(SAMPLE_PATH)
 elif uploaded_file is not None:
     try:
@@ -76,7 +76,7 @@ elif uploaded_file is not None:
         st.error(f"Lecture du CSV impossible : {error}")
 
 if frame is None:
-    st.info("Choisissez l’exemple intégré ou importez un fichier CSV pour commencer.")
+    st.info("Choose the sample data or upload a CSV file to get started.")
     st.stop()
 
 try:
@@ -86,11 +86,11 @@ except ValueError as error:
     st.stop()
 
 if empty_count:
-    st.warning(f"{empty_count} ligne(s) vide(s) ignorée(s).")
-st.write(f"**{len(reviews_frame)} avis prêts à être analysés.**")
+    st.warning(f"{empty_count} blank row(s) skipped.")
+st.write(f"**{len(reviews_frame)} reviews ready to analyze.**")
 
-if st.button("Analyser les avis", type="primary"):
-    with st.spinner("Chargement du modèle et analyse des avis…"):
+if st.button("Analyze reviews", type="primary"):
+    with st.spinner("Loading the model and analyzing reviews…"):
         try:
             classifier = load_sentiment_model()
             results = run_sentiment_analysis(
@@ -98,15 +98,15 @@ if st.button("Analyser les avis", type="primary"):
             )
         except ImportError as error:
             st.error(
-                "Le modèle nécessite PyTorch et Transformers. "
-                "Installez les dépendances avec `pip install -r requirements.txt`."
+                "The model requires PyTorch and Transformers. "
+                "Install dependencies with `pip install -r requirements.txt`."
             )
             st.code(str(error))
             st.stop()
         except OSError as error:
             st.error(
-                "Impossible de charger le modèle depuis Hugging Face. "
-                "Vérifiez votre connexion, puis relancez l’analyse."
+                "Could not load the model from Hugging Face. "
+                "Check your connection and try the analysis again."
             )
             st.code(str(error))
             st.stop()
@@ -115,13 +115,13 @@ if st.button("Analyser les avis", type="primary"):
     result_frame["sentiment"] = [
         SENTIMENT_LABELS[item["sentiment"]] for item in results
     ]
-    result_frame["note prédite"] = [item["rating"] for item in results]
-    result_frame["confiance modèle"] = [
+    result_frame["predicted rating"] = [item["rating"] for item in results]
+    result_frame["model confidence"] = [
         round(item["confidence"], 3) for item in results
     ]
     topics, assignments = extract_topics(result_frame["review"].tolist())
-    result_frame["thème"] = [
-        f"Thème {topic_id + 1}" if topic_id is not None else "Non attribué"
+    result_frame["topic"] = [
+        f"Topic {topic_id + 1}" if topic_id is not None else "Unassigned"
         for topic_id in assignments
     ]
     st.session_state["reviewlens_results"] = result_frame
@@ -129,16 +129,16 @@ if st.button("Analyser les avis", type="primary"):
 
 result_frame = st.session_state.get("reviewlens_results")
 if result_frame is not None:
-    st.subheader("Résultats")
-    positive = int((result_frame["sentiment"] == "Positif").sum())
-    neutral = int((result_frame["sentiment"] == "Neutre").sum())
-    negative = int((result_frame["sentiment"] == "Négatif").sum())
+    st.subheader("Results")
+    positive = int((result_frame["sentiment"] == "Positive").sum())
+    neutral = int((result_frame["sentiment"] == "Neutral").sum())
+    negative = int((result_frame["sentiment"] == "Negative").sum())
 
     first, second, third, fourth = st.columns(4)
-    first.metric("Avis analysés", len(result_frame))
-    second.metric("Positifs", positive)
-    third.metric("Neutres", neutral)
-    fourth.metric("Négatifs", negative)
+    first.metric("Reviews analyzed", len(result_frame))
+    second.metric("Positive", positive)
+    third.metric("Neutral", neutral)
+    fourth.metric("Negative", negative)
 
     left, right = st.columns([1, 1])
     with left:
@@ -146,7 +146,7 @@ if result_frame is not None:
             result_frame["sentiment"]
             .value_counts()
             .rename_axis("Sentiment")
-            .reset_index(name="Nombre d’avis")
+            .reset_index(name="Review count")
         )
         chart = px.pie(
             counts,
@@ -159,34 +159,34 @@ if result_frame is not None:
         chart.update_layout(margin=dict(t=20, b=20, l=20, r=20), legend_title=None)
         st.plotly_chart(chart, use_container_width=True)
     with right:
-        st.markdown("#### Thèmes récurrents")
+        st.markdown("#### Recurring topics")
         topics = st.session_state.get("reviewlens_topics", [])
         if topics:
             for topic in topics:
                 terms = " · ".join(topic["terms"])
                 st.markdown(
-                    f"**Thème {topic['id'] + 1}** — {terms}  \n"
-                    f"{topic['count']} avis les plus proches"
+                    f"**Topic {topic['id'] + 1}** — {terms}  \n"
+                    f"{topic['count']} closest reviews"
                 )
         else:
             st.info(
-                "Pas assez de vocabulaire commun pour extraire des thèmes. "
-                "Essayez un lot d’avis plus varié."
+                "Not enough shared vocabulary to identify topics. "
+                "Try a more varied set of reviews."
             )
 
-    st.markdown("#### Avis classés")
+    st.markdown("#### Classified reviews")
     st.dataframe(
         result_frame,
         use_container_width=True,
         hide_index=True,
     )
     st.download_button(
-        "Télécharger les résultats (CSV)",
+        "Download results (CSV)",
         data=result_frame.to_csv(index=False).encode("utf-8-sig"),
         file_name="reviewlens_results.csv",
         mime="text/csv",
     )
     st.caption(
-        "Les thèmes sont des regroupements exploratoires, pas des catégories "
-        "validées. Une prédiction de sentiment n’est pas une certitude."
+        "Topics are exploratory groupings, not validated categories. "
+        "A sentiment prediction is not a certainty."
     )

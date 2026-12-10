@@ -46,18 +46,18 @@ two user prompts were:
 
 1. The assignment PDF was provided with the request:
 
-   > Voici un projet de groupe a faire, Propose des options pour la parties technique cf pdf, i want you to do this on a precise subject
+   > Here is a group project to complete. Suggest technical options based on the PDF; I want you to develop one specific topic.
 
    The assistant proposed ReviewLens.
 
 2. After ReviewLens was recommended, the user requested its implementation:
 
-   > Ok prends cette option et itère jusqu'à ce que le travail technique soit ok, a tu besoin d'autres input?
+   > Okay, go with this option and iterate until the technical work is complete. Do you need any more input?
 
-The original prompts are preserved in French. The second refers to the previous
-proposal: a Python/Streamlit application combining a Hugging Face sentiment
-model and TF-IDF/NMF topic extraction. Add further prompts here only if the team
-actually uses them to implement the tool.
+The original prompts were in French; English translations are shown here. The
+second refers to the previous proposal: a Python/Streamlit application combining
+a Hugging Face sentiment model and TF-IDF/NMF topic extraction. Add further
+prompts here only if the team actually uses them to implement the tool.
 
 ## Validation status
 

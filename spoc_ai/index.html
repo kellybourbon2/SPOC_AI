@@ -1,55 +1,54 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Analysez le sentiment et les thèmes de vos avis clients directement dans votre navigateur."
+      content="Analyze the sentiment and themes in customer reviews directly in your browser."
     />
     <meta name="theme-color" content="#f5f7fb" />
-    <title>ReviewLens — Analyse d’avis</title>
+    <title>ReviewLens — Review Analysis</title>
     <link rel="stylesheet" href="./styles.css" />
     <script type="module" src="./app.js"></script>
   </head>
   <body>
     <div class="page-shell">
       <header class="topbar">
-        <a class="brand" href="./" aria-label="ReviewLens, accueil">
+        <a class="brand" href="./" aria-label="ReviewLens home">
           <span class="brand-mark" aria-hidden="true">R</span>
           <span>ReviewLens</span>
         </a>
         <span class="privacy-badge">
           <span class="privacy-dot" aria-hidden="true"></span>
-          Analyse dans votre navigateur
+          Processed in your browser
         </span>
       </header>
 
       <main>
         <section class="hero">
-          <p class="eyebrow">ÉCOUTE CLIENT</p>
-          <h1>Les avis racontent<br /><span>une histoire.</span></h1>
+          <p class="eyebrow">CUSTOMER INSIGHTS</p>
+          <h1>Reviews tell<br /><span>a story.</span></h1>
           <p class="hero-copy">
-            Repérez les tendances de sentiment et les sujets récurrents dans vos
-            retours clients.
+            Spot sentiment trends and recurring topics in your customer feedback.
           </p>
         </section>
 
         <section class="workspace" aria-labelledby="data-title">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">VOTRE ANALYSE</p>
-              <h2 id="data-title">Choisissez vos avis</h2>
+              <p class="eyebrow">YOUR ANALYSIS</p>
+              <h2 id="data-title">Choose your reviews</h2>
             </div>
-            <span class="limit-badge">Jusqu’à 1&nbsp;000 avis</span>
+            <span class="limit-badge">Up to 1,000 reviews</span>
           </div>
 
-          <div class="source-tabs" role="group" aria-label="Source des avis">
+          <div class="source-tabs" role="group" aria-label="Review source">
             <button class="source-tab is-active" id="sample-tab" type="button">
-              Exemple intégré
+              Sample data
             </button>
             <button class="source-tab" id="upload-tab" type="button">
-              Importer un CSV
+              Upload a CSV
             </button>
           </div>
 
@@ -57,8 +56,8 @@
             <div class="sample-card">
               <span class="sample-icon" aria-hidden="true">✦</span>
               <div>
-                <strong>Un aperçu prêt à explorer</strong>
-                <p>Un jeu d’avis synthétiques en français et en anglais.</p>
+                <strong>A sample ready to explore</strong>
+                <p>A set of synthetic customer reviews in English.</p>
               </div>
               <span class="sample-count" id="sample-count"></span>
             </div>
@@ -67,19 +66,19 @@
           <div id="upload-panel" class="source-panel" hidden>
             <label class="upload-zone" for="csv-file">
               <span class="upload-icon" aria-hidden="true">↑</span>
-              <strong>Déposez un fichier CSV ou parcourez vos fichiers</strong>
-              <span>Une colonne <code>review</code> est obligatoire</span>
+              <strong>Drop a CSV file here or browse your files</strong>
+              <span>A <code>review</code> column is required</span>
             </label>
             <input id="csv-file" type="file" accept=".csv,text/csv" hidden />
             <p class="file-status" id="file-status" aria-live="polite">
-              Les fichiers sont lus localement et ne sont envoyés à aucun serveur.
+              Files are read locally and are never uploaded to a server.
             </p>
           </div>
 
           <div class="action-row">
             <p id="input-summary" class="input-summary" aria-live="polite"></p>
             <button id="analyze-button" class="primary-button" type="button">
-              <span>Analyser les avis</span>
+              <span>Analyze reviews</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
@@ -94,35 +93,35 @@
         <section id="results-section" class="results-section" aria-labelledby="results-title" hidden>
           <div class="results-heading">
             <div>
-              <p class="eyebrow">VUE D’ENSEMBLE</p>
-              <h2 id="results-title">Résultats de l’analyse</h2>
+              <p class="eyebrow">OVERVIEW</p>
+              <h2 id="results-title">Analysis results</h2>
             </div>
             <button id="download-button" class="secondary-button" type="button">
               <span aria-hidden="true">↓</span>
-              Télécharger le CSV
+              Download CSV
             </button>
           </div>
 
-          <div class="metrics-grid" aria-label="Résumé des sentiments">
+          <div class="metrics-grid" aria-label="Sentiment summary">
             <article class="metric-card metric-total">
-              <span class="metric-label">Avis analysés</span>
+              <span class="metric-label">Reviews analyzed</span>
               <strong id="metric-total">0</strong>
-              <span class="metric-footnote">dans cet échantillon</span>
+              <span class="metric-footnote">in this sample</span>
             </article>
             <article class="metric-card metric-positive">
-              <span class="metric-label">Positifs</span>
+              <span class="metric-label">Positive</span>
               <strong id="metric-positive">0</strong>
-              <span class="metric-footnote">4–5 étoiles prédites</span>
+              <span class="metric-footnote">predicted 4–5 stars</span>
             </article>
             <article class="metric-card metric-neutral">
-              <span class="metric-label">Neutres</span>
+              <span class="metric-label">Neutral</span>
               <strong id="metric-neutral">0</strong>
-              <span class="metric-footnote">3 étoiles prédites</span>
+              <span class="metric-footnote">predicted 3 stars</span>
             </article>
             <article class="metric-card metric-negative">
-              <span class="metric-label">Négatifs</span>
+              <span class="metric-label">Negative</span>
               <strong id="metric-negative">0</strong>
-              <span class="metric-footnote">1–2 étoiles prédites</span>
+              <span class="metric-footnote">predicted 1–2 stars</span>
             </article>
           </div>
 
@@ -130,15 +129,15 @@
             <article class="panel sentiment-panel">
               <div class="panel-heading">
                 <div>
-                  <h3>Répartition du sentiment</h3>
-                  <p>Classification prédite par le modèle</p>
+                  <h3>Sentiment breakdown</h3>
+                  <p>Model predictions</p>
                 </div>
               </div>
               <div class="sentiment-chart">
-                <div id="sentiment-donut" class="donut-chart" role="img" aria-label="Répartition des sentiments">
+                <div id="sentiment-donut" class="donut-chart" role="img" aria-label="Sentiment breakdown">
                   <div class="donut-center">
                     <strong id="donut-total">0</strong>
-                    <span>avis</span>
+                    <span>reviews</span>
                   </div>
                 </div>
                 <ul id="sentiment-legend" class="chart-legend"></ul>
@@ -147,8 +146,8 @@
             <article class="panel topics-panel">
               <div class="panel-heading">
                 <div>
-                  <h3>Thèmes récurrents</h3>
-                  <p>Mots-clés exploratoires associés aux avis</p>
+                  <h3>Recurring topics</h3>
+                  <p>Exploratory keywords found in the reviews</p>
                 </div>
               </div>
               <div id="topics-list" class="topics-list"></div>
@@ -158,8 +157,8 @@
           <article class="panel table-panel">
             <div class="panel-heading">
               <div>
-                <h3>Avis classés</h3>
-                <p>Chaque prédiction est une aide à l’exploration, pas une certitude.</p>
+                <h3>Classified reviews</h3>
+                <p>Predictions are exploratory aids, not certainties.</p>
               </div>
               <span id="table-count" class="table-count"></span>
             </div>
@@ -171,17 +170,16 @@
             </div>
           </article>
           <p class="disclaimer">
-            Les avis restent sur cet appareil. Le modèle multilingue est téléchargé
-            depuis Hugging Face lors de la première analyse et peut prendre du temps
-            à charger. Les thèmes sont des regroupements exploratoires, pas des
-            catégories métier validées.
+            Reviews stay on this device. The multilingual model is downloaded from
+            Hugging Face during the first analysis and may take some time to load.
+            Topics are exploratory groupings, not validated business categories.
           </p>
         </section>
       </main>
 
       <footer>
         <span>ReviewLens</span>
-        <span>Conçu pour explorer, à vérifier avec un regard humain.</span>
+        <span>Built for exploration; review the results with human judgment.</span>
       </footer>
     </div>
   </body>

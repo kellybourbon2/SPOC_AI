@@ -4,27 +4,27 @@ const MODEL_PACKAGE_URL =
   "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2";
 
 const SAMPLE_REVIEWS = [
-  { review_id: "R-001", product: "Écouteurs", review: "Le son est excellent et la batterie tient toute la journée. Je les recommande !" },
-  { review_id: "R-002", product: "Livraison", review: "La livraison a été rapide et le colis était parfaitement emballé." },
-  { review_id: "R-003", product: "Cafetière", review: "La machine est facile à utiliser, mais le café n'est pas assez chaud." },
-  { review_id: "R-004", product: "Chaussures", review: "La taille ne correspond pas au guide et le retour a été compliqué." },
-  { review_id: "R-005", product: "Application", review: "Application intuitive, commande simple et très bon suivi de livraison." },
-  { review_id: "R-006", product: "Écouteurs", review: "The sound quality is great and the battery lasts for hours. Very happy with this purchase." },
-  { review_id: "R-007", product: "Service client", review: "Le service client a répondu rapidement et a réglé mon problème." },
-  { review_id: "R-008", product: "Cafetière", review: "La machine est jolie mais le réservoir est trop petit et difficile à nettoyer." },
-  { review_id: "R-009", product: "Livraison", review: "The package arrived late and the box was damaged. Disappointing experience." },
-  { review_id: "R-010", product: "Chaussures", review: "Confortables et de bonne qualité, je les porte tous les jours." },
-  { review_id: "R-011", product: "Application", review: "The app is slow and I could not track my order for two days." },
-  { review_id: "R-012", product: "Service client", review: "Réponse correcte, mais le remboursement a pris plus de temps que prévu." },
+  { review_id: "R-001", product: "Headphones", review: "The sound is excellent and the battery lasts all day. I highly recommend them!" },
+  { review_id: "R-002", product: "Shipping", review: "Delivery was fast and the package was perfectly packed." },
+  { review_id: "R-003", product: "Coffee maker", review: "The machine is easy to use, but the coffee is not hot enough." },
+  { review_id: "R-004", product: "Shoes", review: "The sizing does not match the guide and the return was complicated." },
+  { review_id: "R-005", product: "App", review: "The app is intuitive, ordering is easy, and delivery updates are excellent." },
+  { review_id: "R-006", product: "Headphones", review: "The sound quality is great and the battery lasts for hours. Very happy with this purchase." },
+  { review_id: "R-007", product: "Customer service", review: "Customer service responded quickly and resolved my issue." },
+  { review_id: "R-008", product: "Coffee maker", review: "The machine looks nice, but the tank is too small and difficult to clean." },
+  { review_id: "R-009", product: "Shipping", review: "The package arrived late and the box was damaged. Disappointing experience." },
+  { review_id: "R-010", product: "Shoes", review: "Comfortable and well made; I wear them every day." },
+  { review_id: "R-011", product: "App", review: "The app is slow and I could not track my order for two days." },
+  { review_id: "R-012", product: "Customer service", review: "The response was helpful, but the refund took longer than expected." },
 ];
 
 const STOP_WORDS = new Set(
   `the a an and or but is are was were it this that to of for in on with my me we our you your i very not at as be have has had from so they them their le la les un une des du de et ou mais est sont etait ete ce cette ces pour dans avec mon ma mes je nous vous il elle on tres pas plus au aux en qui que quoi dont une`.split(" "),
 );
 const SENTIMENTS = [
-  { key: "Positif", color: "#2e8b67", css: "positive" },
-  { key: "Neutre", color: "#d69a16", css: "neutral" },
-  { key: "Négatif", color: "#d45d5d", css: "negative" },
+  { key: "Positive", color: "#2e8b67", css: "positive" },
+  { key: "Neutral", color: "#d69a16", css: "neutral" },
+  { key: "Negative", color: "#d45d5d", css: "negative" },
 ];
 
 const sampleTab = document.querySelector("#sample-tab");
@@ -48,7 +48,7 @@ let latestResults = [];
 let classifierPromise = null;
 
 document.querySelector("#sample-count").textContent =
-  `${SAMPLE_REVIEWS.length} avis`;
+  `${SAMPLE_REVIEWS.length} reviews`;
 
 function setSource(nextSource) {
   source = nextSource;
@@ -71,8 +71,8 @@ function currentRows() {
 function updateInputSummary() {
   const rows = currentRows();
   inputSummary.textContent = rows
-    ? `${rows.length} avis prêts à être analysés.`
-    : "Importez un fichier CSV pour commencer.";
+    ? `${rows.length} reviews ready to analyze.`
+    : "Upload a CSV file to get started.";
   analyzeButton.disabled = !rows?.length;
 }
 
@@ -85,8 +85,8 @@ function showError(message) {
 function setBusy(isBusy, message = "") {
   analyzeButton.disabled = isBusy || !currentRows()?.length;
   analyzeButton.querySelector("span:first-child").textContent = isBusy
-    ? "Analyse en cours…"
-    : "Analyser les avis";
+    ? "Analyzing…"
+    : "Analyze reviews";
   noticeText.textContent = message;
   notice.hidden = !isBusy;
   if (isBusy) errorMessage.hidden = true;
@@ -129,20 +129,20 @@ function parseCsv(text) {
       cell += character;
     }
   }
-  if (quoted) throw new Error("Le CSV contient un champ entre guillemets non terminé.");
+  if (quoted) throw new Error("The CSV contains an unterminated quoted field.");
   row.push(cell);
   if (row.some((value) => value.trim() !== "")) rows.push(row);
-  if (rows.length < 2) throw new Error("Le CSV ne contient aucun avis à analyser.");
+  if (rows.length < 2) throw new Error("The CSV does not contain any reviews to analyze.");
 
   const headers = rows[0].map((header, index) =>
     (index === 0 ? header.replace(/^\uFEFF/, "") : header).trim(),
   );
   if (!headers.includes("review")) {
-    throw new Error("Le CSV doit contenir une colonne nommée « review ».");
+    throw new Error('The CSV must contain a column named "review".');
   }
   const records = rows.slice(1);
   if (records.length > MAX_REVIEWS) {
-    throw new Error(`Le fichier dépasse la limite de ${MAX_REVIEWS} avis.`);
+    throw new Error(`The file exceeds the limit of ${MAX_REVIEWS} reviews.`);
   }
   const normalizedRows = records.map((values) =>
     Object.fromEntries(
@@ -154,7 +154,7 @@ function parseCsv(text) {
   );
   blankCount += normalizedRows.length - validRows.length;
   if (!validRows.length) {
-    throw new Error("Aucun avis non vide n’a été trouvé dans le fichier.");
+    throw new Error("No non-empty reviews were found in the file.");
   }
   return { headers, rows: validRows, blankCount };
 }
@@ -166,11 +166,11 @@ function normalizeSentiment(label) {
   const labelIndex = normalized.match(/label[_\s-]?([0-4])\b/);
   const rating = star ?? (labelIndex ? Number(labelIndex[1]) + 1 : null);
   if (rating === null) {
-    throw new Error(`Étiquette de sentiment inattendue reçue du modèle : ${label}`);
+    throw new Error(`Unexpected sentiment label received from the model: ${label}`);
   }
   return {
-    rating: `${rating} étoile${rating > 1 ? "s" : ""}`,
-    sentiment: rating <= 2 ? "Négatif" : rating === 3 ? "Neutre" : "Positif",
+    rating: `${rating} star${rating > 1 ? "s" : ""}`,
+    sentiment: rating <= 2 ? "Negative" : rating === 3 ? "Neutral" : "Positive",
   };
 }
 
@@ -284,8 +284,8 @@ function renderResults(rows, headers, predictions) {
     confidence: Number(predictions[index].score).toFixed(3),
     theme:
       assignments[index] >= 0
-        ? `Thème ${assignments[index] + 1}`
-        : "Non attribué",
+        ? `Topic ${assignments[index] + 1}`
+        : "Unassigned",
   }));
   const total = latestResults.length;
   const counts = Object.fromEntries(
@@ -296,11 +296,11 @@ function renderResults(rows, headers, predictions) {
   );
 
   document.querySelector("#metric-total").textContent = total;
-  document.querySelector("#metric-positive").textContent = counts.Positif;
-  document.querySelector("#metric-neutral").textContent = counts.Neutre;
-  document.querySelector("#metric-negative").textContent = counts["Négatif"];
+  document.querySelector("#metric-positive").textContent = counts.Positive;
+  document.querySelector("#metric-neutral").textContent = counts.Neutral;
+  document.querySelector("#metric-negative").textContent = counts.Negative;
   document.querySelector("#donut-total").textContent = total;
-  document.querySelector("#table-count").textContent = `${total} avis`;
+  document.querySelector("#table-count").textContent = `${total} reviews`;
 
   let degree = 0;
   const segments = SENTIMENTS.map(({ key, color }) => {
@@ -312,7 +312,7 @@ function renderResults(rows, headers, predictions) {
     `conic-gradient(${segments.join(", ")})`;
   document.querySelector("#sentiment-donut").setAttribute(
     "aria-label",
-    SENTIMENTS.map(({ key }) => `${key} : ${counts[key]}`).join(", "),
+    SENTIMENTS.map(({ key }) => `${key}: ${counts[key]}`).join(", "),
   );
   document.querySelector("#sentiment-legend").innerHTML = SENTIMENTS.map(
     ({ key, color }) =>
@@ -327,21 +327,21 @@ function renderResults(rows, headers, predictions) {
           <div class="topic-item">
             <span class="topic-number">${index + 1}</span>
             <span class="topic-terms">${escapeHtml(topic.terms.join(" · "))}</span>
-            <span class="topic-count">${topic.count} avis</span>
+            <span class="topic-count">${topic.count} reviews</span>
           </div>`,
       )
       .join("");
   } else {
     topicsList.innerHTML =
-      '<p class="empty-topics">Pas assez de vocabulaire commun pour faire ressortir des thèmes. Essayez un lot d’avis plus varié.</p>';
+      '<p class="empty-topics">Not enough shared vocabulary to identify topics. Try a more varied set of reviews.</p>';
   }
 
   const outputHeaders = [
     ...headers,
     "sentiment",
-    "note prédite",
-    "confiance modèle",
-    "thème",
+    "predicted rating",
+    "model confidence",
+    "topic",
   ];
   document.querySelector("#results-head").innerHTML =
     `<tr>${outputHeaders.map((header) => `<th scope="col">${escapeHtml(header)}</th>`).join("")}</tr>`;
@@ -349,7 +349,7 @@ function renderResults(rows, headers, predictions) {
     .map(
       (row) =>
         `<tr>${headers.map((header) => `<td>${escapeHtml(row[header] ?? "")}</td>`).join("")}` +
-        `<td><span class="sentiment-pill ${row.sentiment === "Positif" ? "positive" : row.sentiment === "Neutre" ? "neutral" : "negative"}">${row.sentiment}</span></td>` +
+        `<td><span class="sentiment-pill ${row.sentiment === "Positive" ? "positive" : row.sentiment === "Neutral" ? "neutral" : "negative"}">${row.sentiment}</span></td>` +
         `<td>${escapeHtml(row.rating)}</td><td>${escapeHtml(row.confidence)}</td><td>${escapeHtml(row.theme)}</td></tr>`,
     )
     .join("");
@@ -361,9 +361,9 @@ function downloadCsv() {
   const headers = [
     ...inputHeaders,
     "sentiment",
-    "note prédite",
-    "confiance modèle",
-    "thème",
+    "predicted rating",
+    "model confidence",
+    "topic",
   ];
   const quote = (value) => `"${String(value ?? "").replaceAll('"', '""')}"`;
   const csv = [
@@ -389,7 +389,7 @@ fileInput.addEventListener("change", async () => {
   inputHeaders = [];
   if (!file) {
     fileStatus.textContent =
-      "Les fichiers sont lus localement et ne sont envoyés à aucun serveur.";
+      "Files are read locally and are never uploaded to a server.";
     updateInputSummary();
     return;
   }
@@ -398,8 +398,8 @@ fileInput.addEventListener("change", async () => {
     importedRows = parsed.rows;
     inputHeaders = parsed.headers;
     fileStatus.textContent =
-      `${file.name} — ${parsed.rows.length} avis importés.` +
-      (parsed.blankCount ? ` ${parsed.blankCount} ligne(s) vide(s) ignorée(s).` : "");
+      `${file.name} — ${parsed.rows.length} reviews imported.` +
+      (parsed.blankCount ? ` ${parsed.blankCount} blank row(s) skipped.` : "");
     errorMessage.hidden = true;
   } catch (error) {
     fileStatus.textContent = file.name;
@@ -430,16 +430,16 @@ uploadZone.addEventListener("drop", (event) => {
 analyzeButton.addEventListener("click", async () => {
   const rows = currentRows();
   if (!rows?.length) return;
-  setBusy(true, "Chargement du modèle de sentiment…");
+  setBusy(true, "Loading sentiment model…");
   try {
     const classifier = await getClassifier();
-    setBusy(true, "Analyse des avis dans votre navigateur…");
+    setBusy(true, "Analyzing reviews in your browser…");
     const rawPredictions = await classifier(
       rows.map((row) => String(row.review).trim()),
       { batch_size: 8, truncation: true, max_length: 512 },
     );
     if (!Array.isArray(rawPredictions) || rawPredictions.length !== rows.length) {
-      throw new Error("Le modèle a renvoyé un résultat inattendu.");
+      throw new Error("The model returned an unexpected result.");
     }
     const predictions = rawPredictions.map((prediction) => ({
       ...normalizeSentiment(prediction.label),
@@ -448,7 +448,7 @@ analyzeButton.addEventListener("click", async () => {
     renderResults(rows, source === "sample" ? Object.keys(rows[0]) : inputHeaders, predictions);
   } catch (error) {
     showError(
-      `L’analyse a échoué. Vérifiez votre connexion, puis réessayez. Détail : ${error.message}`,
+      `Analysis failed. Check your connection and try again. Details: ${error.message}`,
     );
   } finally {
     setBusy(false);

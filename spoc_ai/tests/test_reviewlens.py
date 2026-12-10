@@ -20,17 +20,17 @@ class PrepareReviewsTests(unittest.TestCase):
         self.assertEqual(empty_count, 2)
 
     def test_requires_review_column(self):
-        with self.assertRaisesRegex(ValueError, "colonne"):
+        with self.assertRaisesRegex(ValueError, "column"):
             prepare_reviews(pd.DataFrame({"comment": ["Good"]}))
 
     def test_rejects_all_empty_reviews(self):
-        with self.assertRaisesRegex(ValueError, "Aucun avis"):
+        with self.assertRaisesRegex(ValueError, "No non-empty reviews"):
             prepare_reviews(pd.DataFrame({"review": [" ", None]}))
 
     def test_rejects_more_than_the_supported_limit(self):
         frame = pd.DataFrame({"review": ["review"] * 1001})
 
-        with self.assertRaisesRegex(ValueError, "limite est de 1000"):
+        with self.assertRaisesRegex(ValueError, "limit is 1000"):
             prepare_reviews(frame)
 
 
@@ -43,7 +43,7 @@ class SentimentCategoryTests(unittest.TestCase):
         self.assertEqual(sentiment_category("LABEL_4"), "positive")
 
     def test_rejects_unknown_model_labels(self):
-        with self.assertRaisesRegex(ValueError, "inattendue"):
+        with self.assertRaisesRegex(ValueError, "Unexpected sentiment label"):
             sentiment_category("unknown")
 
     def test_runs_classifier_and_returns_mapped_predictions(self):

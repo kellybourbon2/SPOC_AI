@@ -26,12 +26,12 @@ STOP_WORDS = [
 def prepare_reviews(frame: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     """Validate a CSV-shaped dataframe and return non-empty reviews."""
     if "review" not in frame.columns:
-        raise ValueError("Le fichier doit contenir une colonne nommée « review ».")
+        raise ValueError('The file must contain a column named "review".')
 
     if len(frame) > MAX_REVIEWS:
         raise ValueError(
-            f"Le fichier contient {len(frame)} lignes ; la limite est de "
-            f"{MAX_REVIEWS} avis par analyse."
+            f"The file contains {len(frame)} rows; the limit is "
+            f"{MAX_REVIEWS} reviews per analysis."
         )
 
     cleaned = frame.copy()
@@ -40,7 +40,7 @@ def prepare_reviews(frame: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     cleaned = cleaned.loc[cleaned["review"].ne("")].reset_index(drop=True)
 
     if cleaned.empty:
-        raise ValueError("Aucun avis non vide n’a été trouvé dans le fichier.")
+        raise ValueError("No non-empty reviews were found in the file.")
 
     return cleaned, empty_count
 
@@ -62,7 +62,7 @@ def sentiment_category(label: str) -> str:
         except ValueError:
             pass
     if star is None or star not in range(1, 6):
-        raise ValueError(f"Étiquette de sentiment inattendue : {label}")
+        raise ValueError(f"Unexpected sentiment label: {label}")
     return "negative" if star <= 2 else "neutral" if star == 3 else "positive"
 
 

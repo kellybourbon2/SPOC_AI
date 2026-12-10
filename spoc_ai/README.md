@@ -1,84 +1,85 @@
 # ReviewLens
 
-ReviewLens transforme un lot d'avis clients en aperçu du sentiment et des thèmes à
-examiner. L'application est pensée pour une démonstration courte et reproductible :
-elle comprend un jeu d'exemple synthétique, accepte des CSV et exporte les résultats.
+ReviewLens turns customer reviews into an overview of sentiment and recurring
+topics to investigate. The application is designed as a short, reproducible
+demonstration: it includes synthetic sample data, accepts CSV files, and exports
+the results.
 
-## Choix techniques
+## Technical approach
 
-- **Sentiment** : modèle multilingue pré-entraîné
+- **Sentiment**: a pretrained multilingual model,
   [`nlptown/bert-base-multilingual-uncased-sentiment`](https://huggingface.co/nlptown/bert-base-multilingual-uncased-sentiment),
-  qui prédit une note de 1 à 5 étoiles. ReviewLens regroupe 1–2 en négatif, 3 en
-  neutre et 4–5 en positif.
-- **Thèmes** : TF-IDF avec unigrammes/bigrammes, puis NMF
-  (`scikit-learn`). Les thèmes sont des mots-clés exploratoires, sans étiquette
-  métier garantie.
-- **Interface locale** : Streamlit, avec graphique Plotly.
-- **Interface statique** : JavaScript, publiable sur GitHub Pages et exécutée
-  dans le navigateur.
-- **Données de démonstration** : `data/sample_reviews.csv` contient des avis
-  synthétiques rédigés pour ce projet, et non des données clients réelles.
+  predicts a rating from 1 to 5 stars. ReviewLens groups ratings 1–2 as
+  negative, 3 as neutral, and 4–5 as positive.
+- **Topics**: TF-IDF with unigrams and bigrams, followed by NMF
+  (`scikit-learn`). Topics are exploratory keywords and are not guaranteed to
+  have business-specific labels.
+- **Local interface**: Streamlit with Plotly charts.
+- **Static interface**: JavaScript, published on GitHub Pages and run in the
+  browser.
+- **Sample data**: `data/sample_reviews.csv` contains synthetic reviews created
+  for this project, not real customer data.
 
-Les avis sont traités localement par le modèle après son téléchargement. Le
-téléchargement initial nécessite une connexion Internet ; aucune clé d'API
-d'inférence n'est nécessaire. Le modèle est destiné à des avis textuels
-multilingues, mais la qualité peut varier selon la langue et le contexte.
+After the model is downloaded, reviews are processed locally. The initial
+download requires an internet connection; no inference API key is needed. The
+model is intended for multilingual text reviews, but quality can vary by
+language and context.
 
-## Version GitHub Pages
+## GitHub Pages version
 
-Le dossier contient aussi une version statique, publiée par GitHub Actions sur
-GitHub Pages depuis `spoc_ai/`. Elle reprend l’analyse dans le navigateur :
-import CSV, prédictions de sentiment, thèmes exploratoires, tableau et export.
-Pour activer la publication, vérifier que GitHub Pages utilise **GitHub Actions**
-dans les paramètres du dépôt. Après un push sur `main`, le workflow
-`../.github/workflows/deploy-reviewlens.yml` publie le site à
-`https://kellybourbon2.github.io/SPOC_AI/`.
+The project also includes a static version, published by GitHub Actions to
+GitHub Pages from `spoc_ai/`. It runs the analysis in the browser and supports
+CSV uploads, sentiment predictions, exploratory topics, a results table, and
+CSV export. The site is available at:
 
-La version Pages ne lance pas Python, Streamlit, PyTorch ou scikit-learn. Le
-modèle ONNX compatible avec Transformers.js est téléchargé depuis Hugging Face
-et l’inférence s’exécute dans le navigateur. Les poids quantifiés font environ
-169 Mo et nécessitent une connexion Internet lors du premier chargement. Les avis
-et CSV restent sur l’appareil ; seuls le code de la bibliothèque et les fichiers
-du modèle sont récupérés depuis leurs fournisseurs. Les thèmes de cette version sont des
-regroupements locaux de mots-clés et ne reproduisent pas exactement TF-IDF + NMF.
+<https://kellybourbon2.github.io/SPOC_AI/>
 
-Pour tester le site statique localement, ouvrir `index.html` via un serveur HTTP
-local plutôt qu’en `file://` (les modules JavaScript sont bloqués dans ce mode).
-Par exemple, dans un terminal ouvert depuis `spoc_ai/` :
+The Pages version does not run Python, Streamlit, PyTorch, or scikit-learn. It
+downloads the Transformers.js-compatible ONNX model from Hugging Face and runs
+inference in the browser. The quantized model files are about 169 MB and require
+an internet connection on first load. Reviews and CSV files stay on your device;
+only library code and model files are retrieved from their providers. Topics in
+this version are local keyword groupings and do not exactly reproduce
+TF-IDF + NMF.
+
+To test the static site locally, serve `index.html` over HTTP rather than
+opening it with `file://` (JavaScript modules are blocked in that mode). For
+example, from the `spoc_ai/` directory, run:
 
 ```bash
 python -m http.server 8000
 ```
 
-Puis ouvrir `http://localhost:8000` dans le navigateur. La version Streamlit
-ci-dessous reste disponible pour tester le modèle PyTorch et l’algorithme NMF
-d’origine.
+Then open <http://localhost:8000> in your browser. The Streamlit version below
+is also available for testing the original PyTorch model and NMF algorithm.
 
-## Installation et lancement sous Windows
+## Install and run
 
-Depuis la racine du dépôt sous Linux ou macOS, installez les dépendances dans
-l’environnement Python actif puis démarrez Streamlit ainsi :
+From the repository root on Linux or macOS, install the dependencies in your
+active Python environment and start Streamlit:
 
 ```bash
 python -m pip install -r spoc_ai/requirements.txt
 python -m streamlit run spoc_ai/app.py
 ```
 
-1. Décompresser le dossier du projet. Installer Python 3.12 depuis
-   [python.org](https://www.python.org/downloads/) si nécessaire, en cochant
-   **Add Python to PATH**. Fermer puis rouvrir PowerShell après l'installation.
-   Python 3.10 ou 3.11 convient également.
-2. Dans PowerShell, se placer dans le dossier décompressé et vérifier Python :
+### Windows (PowerShell)
+
+1. If needed, install Python 3.12 from
+   [python.org](https://www.python.org/downloads/), and select **Add Python to
+   PATH** during setup. Close and reopen PowerShell afterward. Python 3.10 or
+   3.11 also works.
+2. Change to the project's `spoc_ai` directory and verify Python:
 
 ```powershell
-cd "C:\chemin\vers\spoc ai"
+cd "C:\path\to\SPOC_AI\spoc_ai"
 python --version
 ```
 
-Remplacer le chemin par celui du dossier sur votre ordinateur. Si `python`
-n'est pas reconnu, vérifier l'installation et le PATH avant de continuer.
+Replace the path with the location of your project. If `python` is not
+recognized, check the installation and PATH before continuing.
 
-3. Créer un environnement virtuel et installer toutes les dépendances :
+3. Create a virtual environment and install the dependencies:
 
 ```powershell
 python -m venv .venv
@@ -86,59 +87,58 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Ces commandes utilisent directement Python de l'environnement virtuel : il n'est
-pas nécessaire d'activer celui-ci ni de modifier la politique PowerShell.
+These commands use the virtual environment's Python directly; you do not need
+to activate it or change the PowerShell execution policy.
 
-4. Lancer l'application :
+4. Start the application:
 
 ```powershell
 python -m streamlit run app.py
 ```
 
-Ouvrir l'adresse locale affichée dans le terminal si le navigateur ne s'ouvre
-pas automatiquement. Choisir **Exemple intégré**, puis cliquer sur **Analyser
-les avis**. Le premier clic télécharge le modèle et peut prendre quelques
-minutes. Ensuite, Streamlit le conserve en cache pour la session. Vérifier le
-graphique, les thèmes, le tableau et le téléchargement CSV.
+Open the local address shown in the terminal if the browser does not open
+automatically. Choose **Sample data**, then click **Analyze reviews**. The first
+analysis downloads the model and may take a few minutes. Streamlit caches the
+model for the session afterward. Check the chart, topics, table, and CSV
+download.
 
-Pour arrêter l'application, revenir dans le terminal et appuyer sur `Ctrl+C`.
-Les lancements suivants nécessitent seulement la commande de l'étape 4.
-En cas d'erreur de certificat ou de téléchargement du modèle sur un réseau
-d'entreprise, contacter le support informatique ; ne pas désactiver la
-vérification des certificats.
+To stop the application, return to the terminal and press `Ctrl+C`. Later
+launches only require the command from step 4. If a certificate or model
+download error occurs on a corporate network, contact your IT support team; do
+not disable certificate verification.
 
-## Utiliser un autre jeu d'avis
+## Use another review dataset
 
-Importer un CSV qui contient une colonne `review`, avec un avis par ligne. Les
-autres colonnes (par exemple `review_id` ou `product`) sont conservées dans
-l'export. Le prototype accepte jusqu'à 1 000 avis par analyse et ignore les
-lignes dont le texte est vide.
+Upload a CSV file containing a `review` column, with one review per row. Other
+columns (for example, `review_id` or `product`) are preserved in the export.
+The prototype accepts up to 1,000 reviews per analysis and skips rows with
+empty review text.
 
-## Vérifications
+## Tests
 
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-Les neuf tests doivent se terminer par `OK`. Ils ne téléchargent pas le modèle
-d'analyse de sentiment et ne remplacent pas une vérification de bout en bout
-dans l'application.
+All nine tests should finish with `OK`. They do not download the sentiment
+analysis model and are not a substitute for end-to-end testing in the
+application.
 
-## Reproductibilité et limites
+## Reproducibility and limitations
 
-- `requirements.txt` liste les dépendances nécessaires ; Python 3.10–3.12 est
-  recommandé pour la disponibilité des versions PyTorch.
-- La découverte de thèmes utilise une graine fixe (`random_state=42`).
-- La prédiction est une aide à l'exploration, pas une mesure parfaite de
-  satisfaction. Vérifier les résultats sur des avis annotés du domaine avant
-  toute décision opérationnelle.
-- Ne pas importer de données personnelles ou confidentielles dans la démo.
+- `requirements.txt` lists the required dependencies. Python 3.10–3.12 is
+  recommended for PyTorch package availability.
+- Topic discovery uses a fixed random seed (`random_state=42`).
+- Predictions are intended to support exploration, not to provide a perfect
+  measure of customer satisfaction. Validate results on domain-specific,
+  annotated reviews before making operational decisions.
 
-## Sources et outils à citer dans le rendu
+## Sources and tools
 
-- Modèle et fiche technique : Hugging Face,
+- Model and model card: Hugging Face,
   `nlptown/bert-base-multilingual-uncased-sentiment`.
-- Bibliothèques : Streamlit, pandas, scikit-learn, Plotly, Transformers et PyTorch
-  (versions installées à consigner avec `pip freeze` lors du rendu final).
-- Données : jeu synthétique créé pour la démonstration (`data/sample_reviews.csv`).
-- Assistant IA: Copilot et Claude Code
+- Libraries: Streamlit, pandas, scikit-learn, Plotly, Transformers, and PyTorch.
+  Record the installed versions with `pip freeze` for the final submission.
+- Data: synthetic sample data created for this demonstration
+  (`data/sample_reviews.csv`).
+- AI assistants: Copilot and Claude Code.
