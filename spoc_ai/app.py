@@ -73,7 +73,7 @@ elif uploaded_file is not None:
         pd.errors.EmptyDataError,
         pd.errors.ParserError,
     ) as error:
-        st.error(f"Lecture du CSV impossible : {error}")
+        st.error(f"Could not read the CSV: {error}")
 
 if frame is None:
     st.info("Choose the sample data or upload a CSV file to get started.")

@@ -1,0 +1,175 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 3202 >>
+stream
+q 0.08 0.18 0.31 rg 0 754 612 38 re f Q
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 56 768 Tm (REVIEWLENS  /  USER GUIDE) Tj ET
+BT /F2 24 Tf 0.08 0.18 0.31 rg 1 0 0 1 56 718 Tm (ReviewLens User Guide) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 688 Tm (Open the app: https://kellybourbon2.github.io/SPOC_AI/spoc_ai/) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 671 Tm (ReviewLens helps you explore customer-review sentiment and recurring topics. It is a) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 657 Tm (demonstration tool: use its results to guide human review, not as a stand-alone decision system.) Tj ET
+BT /F2 13 Tf 0.12 0.38 0.68 rg 1 0 0 1 56 633 Tm (1. Quick start) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 614 Tm (1. Open the app in a modern browser.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 598.5 Tm (2. Choose Sample data to try the built-in synthetic reviews, or choose Upload a CSV to analyze) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 585 Tm (your own data.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 569.5 Tm (3. If uploading, select a CSV file or drop it in the upload area.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 554 Tm (4. Choose Analyze reviews and wait for the results.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 538.5 Tm (5. Review the sentiment summary, topic keywords, and individual rows. Choose Download CSV to) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 525 Tm (save the results.) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 509.5 Tm (The first analysis downloads the model \(about 169 MB\) and may take several minutes. Keep your) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 495.5 Tm (internet connection available until loading is complete.) Tj ET
+BT /F2 13 Tf 0.12 0.38 0.68 rg 1 0 0 1 56 471.5 Tm (2. Prepare a CSV) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 452.5 Tm (The file must be comma-separated, include a header row, and contain a column named exactly) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 438.5 Tm (review \(lowercase\). Put one review in each row.) Tj ET
+q 0.91 0.94 0.97 rg 56 371.5 500 56 re f Q
+BT /F1 9 Tf 0.08 0.18 0.31 rg 1 0 0 1 68 415.5 Tm (review_id,product,review) Tj ET
+BT /F1 9 Tf 0.08 0.18 0.31 rg 1 0 0 1 68 401.5 Tm (101,Headphones,"The sound is clear and the battery lasts all day.") Tj ET
+BT /F1 9 Tf 0.08 0.18 0.31 rg 1 0 0 1 68 387.5 Tm (102,Coffee maker,"Easy to use, but the coffee is not hot enough.") Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 367.5 Tm (- The maximum is 1,000 data rows per analysis.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 352 Tm (- Rows with empty review text are skipped.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 336.5 Tm (- Other columns are retained in the results and downloaded CSV.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 321 Tm (- If an upload is rejected, check the review header, row limit, and that at least one review) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 307.5 Tm (contains text.) Tj ET
+0.8 w 56 48 m 556 48 l S
+BT /F1 8 Tf 0.38 0.43 0.49 rg 1 0 0 1 56 32 Tm (Synthetic demo. Verify findings with human judgment.) Tj ET
+BT /F1 8 Tf 0.38 0.43 0.49 rg 1 0 0 1 520 32 Tm (1 / 4) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3028 >>
+stream
+q 0.08 0.18 0.31 rg 0 754 612 38 re f Q
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 56 768 Tm (REVIEWLENS  /  USER GUIDE) Tj ET
+BT /F2 18 Tf 0.08 0.18 0.31 rg 1 0 0 1 56 718 Tm (ReviewLens User Guide \(continued\)) Tj ET
+BT /F2 13 Tf 0.12 0.38 0.68 rg 1 0 0 1 56 679 Tm (3. Suggestions for useful analysis) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 660 Tm (- Start with Sample data. This confirms the app loads and shows you the result format; those) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 646.5 Tm (reviews are synthetic and are not evidence about your customers.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 631 Tm (- Define a question first. For example, investigate delivery complaints or compare feedback) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 617.5 Tm (about a particular product. The app does not filter or compare groups for you, so prepare) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 604 Tm (separate CSVs when you need separate groups.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 588.5 Tm (- Use a representative batch. Include a fair range of relevant reviews. Remove duplicate rows) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 575 Tm (and unrelated text before upload if they would distort the picture.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 559.5 Tm (- Read the underlying reviews. Check examples behind positive, neutral, and negative) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 546 Tm (predictions, especially when they seem surprising.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 530.5 Tm (- Treat topics as leads. Topic keywords can suggest recurring subjects; inspect the reviews) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 517 Tm (before deciding what those subjects mean.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 501.5 Tm (- Save and document your work. Download the CSV and record which dataset and time period it) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 488 Tm (represents if you will compare results later.) Tj ET
+BT /F2 13 Tf 0.12 0.38 0.68 rg 1 0 0 1 56 465.5 Tm (4. Understand the results) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 446.5 Tm (The sentiment model predicts a rating from one to five stars. ReviewLens groups ratings 1-2 as) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 432.5 Tm (Negative, 3 as Neutral, and 4-5 as Positive. The results table includes the review, predicted) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 418.5 Tm (sentiment, predicted rating, model confidence, and an exploratory topic assignment.) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 401.5 Tm (The browser version uses local keyword grouping for topics. The Streamlit version uses TF-IDF) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 387.5 Tm (and NMF. Their topic results may differ even for the same reviews.) Tj ET
+0.8 w 56 48 m 556 48 l S
+BT /F1 8 Tf 0.38 0.43 0.49 rg 1 0 0 1 56 32 Tm (Synthetic demo. Verify findings with human judgment.) Tj ET
+BT /F1 8 Tf 0.38 0.43 0.49 rg 1 0 0 1 520 32 Tm (2 / 4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 2980 >>
+stream
+q 0.08 0.18 0.31 rg 0 754 612 38 re f Q
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 56 768 Tm (REVIEWLENS  /  USER GUIDE) Tj ET
+BT /F2 18 Tf 0.08 0.18 0.31 rg 1 0 0 1 56 718 Tm (ReviewLens User Guide \(continued\)) Tj ET
+BT /F2 13 Tf 0.12 0.38 0.68 rg 1 0 0 1 56 679 Tm (5. Limits and important warnings) Tj ET
+q 1.00 0.96 0.88 rg 56 623 500 42 re f Q
+BT /F2 9.6 Tf 0.08 0.18 0.31 rg 1 0 0 1 68 653 Tm (Do not use these predictions as verified facts or as the sole basis for a business,) Tj ET
+BT /F2 9.6 Tf 0.08 0.18 0.31 rg 1 0 0 1 68 639 Tm (employment, financial, or customer-service decision.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 619 Tm (- Predictions can be wrong, biased, or inconsistent. ReviewLens has not been validated for) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 605.5 Tm (operational use.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 590 Tm (- Model confidence is not measured accuracy and does not guarantee that a prediction is correct.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 574.5 Tm (- The model is multilingual, but quality varies by language, domain, writing style, and context.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 561 Tm (Sarcasm, slang, mixed-language text, and very short comments may be difficult to classify.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 545.5 Tm (- Topic keywords are exploratory groupings, not validated categories or proof of a cause. They) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 532 Tm (can miss themes or group unrelated comments.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 516.5 Tm (- The app accepts at most 1,000 data rows per analysis. Larger datasets must be split into) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 503 Tm (batches; results from separate batches are not automatically combined.) Tj ET
+BT /F2 13 Tf 0.12 0.38 0.68 rg 1 0 0 1 56 480.5 Tm (6. Privacy and data handling) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 461.5 Tm (In the static browser app, CSV files are read locally and reviews are analyzed in your browser;) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 447.5 Tm (review content is not uploaded to an app server. The app does download its library code and) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 433.5 Tm (model files from external providers, including jsDelivr and Hugging Face.) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 416.5 Tm (Use synthetic or approved data. Do not upload personal, confidential, or otherwise restricted) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 402.5 Tm (information unless you are authorized and your organization's policies allow it. If you run) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 388.5 Tm (Streamlit on a shared or remote machine, do not assume that machine is private.) Tj ET
+0.8 w 56 48 m 556 48 l S
+BT /F1 8 Tf 0.38 0.43 0.49 rg 1 0 0 1 56 32 Tm (Synthetic demo. Verify findings with human judgment.) Tj ET
+BT /F1 8 Tf 0.38 0.43 0.49 rg 1 0 0 1 520 32 Tm (3 / 4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 11 0 R /F2 12 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 2712 >>
+stream
+q 0.08 0.18 0.31 rg 0 754 612 38 re f Q
+BT /F2 9 Tf 1 1 1 rg 1 0 0 1 56 768 Tm (REVIEWLENS  /  USER GUIDE) Tj ET
+BT /F2 18 Tf 0.08 0.18 0.31 rg 1 0 0 1 56 718 Tm (ReviewLens User Guide \(continued\)) Tj ET
+BT /F2 13 Tf 0.12 0.38 0.68 rg 1 0 0 1 56 679 Tm (7. Troubleshooting) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 660 Tm (- The model will not load: check your internet connection and retry. The first model download is) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 646.5 Tm (large and may take several minutes. A managed or corporate network may block the required) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 633 Tm (providers.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 617.5 Tm (- The CSV is rejected: confirm it is comma-separated, has a header named review, contains at) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 604 Tm (least one non-empty review, and has no more than 1,000 data rows.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 588.5 Tm (- Results look unexpected: inspect the original review text, then consider language, sarcasm,) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 575 Tm (spelling, and missing context. Do not treat confidence as proof.) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 62 559.5 Tm (- Topics are empty or unhelpful: try a larger, more varied batch with repeated vocabulary. Topic) Tj ET
+BT /F1 9.7 Tf 0.16 0.20 0.25 rg 1 0 0 1 76 546 Tm (extraction is exploratory and may not find useful groups in every dataset.) Tj ET
+BT /F2 13 Tf 0.12 0.38 0.68 rg 1 0 0 1 56 523.5 Tm (8. Run the Streamlit version locally) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 504.5 Tm (From the repository root on Linux or macOS:) Tj ET
+q 0.91 0.94 0.97 rg 56 451.5 500 42 re f Q
+BT /F1 9 Tf 0.08 0.18 0.31 rg 1 0 0 1 68 481.5 Tm (python -m pip install -r spoc_ai/requirements.txt) Tj ET
+BT /F1 9 Tf 0.08 0.18 0.31 rg 1 0 0 1 68 467.5 Tm (python -m streamlit run spoc_ai/app.py) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 447.5 Tm (On Windows, open PowerShell in the spoc_ai folder and run:) Tj ET
+q 0.91 0.94 0.97 rg 56 394.5 500 42 re f Q
+BT /F1 9 Tf 0.08 0.18 0.31 rg 1 0 0 1 68 424.5 Tm (python -m pip install -r requirements.txt) Tj ET
+BT /F1 9 Tf 0.08 0.18 0.31 rg 1 0 0 1 68 410.5 Tm (python -m streamlit run app.py) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 390.5 Tm (Python 3.10-3.12 is recommended. The first local analysis also downloads the model from Hugging) Tj ET
+BT /F1 10 Tf 0.16 0.20 0.25 rg 1 0 0 1 56 376.5 Tm (Face.) Tj ET
+0.8 w 56 48 m 556 48 l S
+BT /F1 8 Tf 0.38 0.43 0.49 rg 1 0 0 1 56 32 Tm (Synthetic demo. Verify findings with human judgment.) Tj ET
+BT /F1 8 Tf 0.38 0.43 0.49 rg 1 0 0 1 520 32 Tm (4 / 4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+12 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000133 00000 n 
+0000000271 00000 n 
+0000003524 00000 n 
+0000003662 00000 n 
+0000006741 00000 n 
+0000006879 00000 n 
+0000009910 00000 n 
+0000010049 00000 n 
+0000012813 00000 n 
+0000012884 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+12960
+%%EOF
