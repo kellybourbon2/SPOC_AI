@@ -1,6 +1,6 @@
 # ReviewLens User Guide
 
-**Open the app:** <https://kellybourbon2.github.io/SPOC_AI/spoc_ai/>
+**Open the app:** <https://kellybourbon2.github.io/SPOC_AI/>
 
 ReviewLens helps you explore customer-review sentiment and recurring topics. It
 is a demonstration tool: use its results to guide human review, not as a

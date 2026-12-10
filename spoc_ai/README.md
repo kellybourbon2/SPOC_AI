@@ -32,7 +32,7 @@ GitHub Pages from `spoc_ai/`. It runs the analysis in the browser and supports
 CSV uploads, sentiment predictions, exploratory topics, a results table, and
 CSV export. The site is available at:
 
-<https://kellybourbon2.github.io/SPOC_AI/spoc_ai/>
+<https://kellybourbon2.github.io/SPOC_AI/>
 
 For step-by-step instructions, recommendations, limitations, and warnings, see
 the [ReviewLens user guide (PDF)](user_guide.pdf) or its
